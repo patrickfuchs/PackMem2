@@ -490,7 +490,7 @@ def launch(
 
             # Write the defects into a PDB
             pdb.outputPDB_defects(
-                f"{output_dir}/{output_dir}/{outputname}{ts.frame}_DefectsUp_Deep",
+                f"{output_dir}/{outputname}{ts.frame}_DefectsUp_Deep",
                 ts.frame,
                 arrayX,
                 arrayY,
