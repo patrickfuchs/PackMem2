@@ -34,7 +34,13 @@ def build_args() -> argparse.Namespace:
         action="store",
         dest="lipid",
         required=True,
-        help="Lipid name(s) in the .gro file.. If multiple, seperate them with _",
+        help="Lipid name(s) in the .gro file. If multiple, seperate them with '_'",
+    )
+    parser.add_argument(
+        "-trigly",
+        dest="triglycerid",
+        action="store",
+        help="The triglycerid(s) in the simulation. If multiple, seperate them with '_'",
     )
     parser.add_argument(
         "-ff",
