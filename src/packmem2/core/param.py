@@ -38,9 +38,9 @@ def build_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "-trigly",
-        dest="triglycerid",
+        dest="triglyceride",
         action="store",
-        help="The triglycerid(s) in the simulation. If multiple, seperate them with '_'",
+        help="The triglyceride(s) in the simulation. If multiple, seperate them with '_'",
     )
     parser.add_argument(
         "-ff",
