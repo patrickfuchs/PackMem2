@@ -10,6 +10,7 @@ def test_launch_DMPC(tmp_path):
     topo = "tests/data/end_to_end_DMPC/md.gro"
     traj = "tests/data/end_to_end_DMPC/md_10ns.xtc"
     lipid = "DMPC"
+    triglyceride = None
     start = 0
     end = 100
     paramFile = "src/packmem2/data/param_Charmm.txt"
@@ -30,6 +31,7 @@ def test_launch_DMPC(tmp_path):
         topo,
         traj,
         lipid,
+        triglyceride,
         start,
         end,
         paramFile,
@@ -73,6 +75,7 @@ def test_launch_DMPC_protein(tmp_path):
     topo = "tests/data/end_to_end_DMPC_prot/md.gro"
     traj = "tests/data/end_to_end_DMPC_prot/md_10ns.xtc"
     lipid = "DMPC"
+    triglyceride = None
     start = 0
     end = 100
     paramFile = "src/packmem2/data/param_Charmm.txt"
@@ -94,6 +97,7 @@ def test_launch_DMPC_protein(tmp_path):
             topo,
             traj,
             lipid,
+            triglyceride,
             start,
             end,
             paramFile,
@@ -146,6 +150,7 @@ def test_launch_DLPC(tmp_path):
     topo = "tests/data/end_to_end_DLPC/md.gro"
     traj = "tests/data/end_to_end_DLPC/md_10ns.xtc"
     lipid = "DLPC"
+    triglyceride = None
     start = 0
     end = 100
     paramFile = "src/packmem2/data/param_Martini.txt"
@@ -166,6 +171,7 @@ def test_launch_DLPC(tmp_path):
         topo,
         traj,
         lipid,
+        triglyceride,
         start,
         end,
         paramFile,
@@ -208,6 +214,7 @@ def test_launch_DLPC_multiprocess(tmp_path):
     topo = "tests/data/end_to_end_DLPC/md.gro"
     traj = "tests/data/end_to_end_DLPC/md_10ns.xtc"
     lipid = "DLPC"
+    triglyceride = None
     start = 0
     end = 100
     paramFile = "src/packmem2/data/param_Martini.txt"
@@ -228,6 +235,7 @@ def test_launch_DLPC_multiprocess(tmp_path):
         topo,
         traj,
         lipid,
+        triglyceride,
         start,
         end,
         paramFile,

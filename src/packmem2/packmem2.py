@@ -31,6 +31,7 @@ def launch(
     topo: str,
     traj: str,
     lipid: str,
+    triglyceride: str,
     start: int,
     end: int,
     paramFile: str,
@@ -109,9 +110,14 @@ def launch(
     else:
         upper_leaflet_ori, lower_leaflet_ori = p.read_ndx(indexFile)
 
+    if triglyceride != None:
+        triglyceride = triglyceride.replace("_", " ")
+        lipid_names = f"{lipid_names} {triglyceride}"
+
     ############################## Main loop ##################################
     for ts in u.trajectory[start : end + 1]:
         print(f"Frame {ts.frame} {f'/ {end}':>5}", end="\r", flush=True)
+
         # select all atoms in systems
         system = u.select_atoms(f"resname {lipid_names} or protein")
 
@@ -126,6 +132,26 @@ def launch(
                 "Please check that you only give to PackMem your membrane (+ protein)"
             )
             sys.exit()
+
+        if triglyceride != None:
+            z_upper = L.groups(0).residues.atoms.positions[:,2].min()
+            z_lower = L.groups(1).residues.atoms.positions[:,2].max()
+            
+            # Select any triglyceride in the upper and lower leaflet
+            triglyc = u.select_atoms(f"resname {triglyceride} and name C2")
+            selected_res_up = []
+            selected_res_lo = []
+            for res in triglyc.residues:
+                if (res.atoms.positions[:,2] > z_upper).any():
+                    selected_res_up.append(res)
+                if (res.atoms.positions[:,2] < z_lower).any():
+                    selected_res_lo.append(res)
+            upper_triglyc = np.sort(np.array(list(set(mda.core.groups.ResidueGroup(selected_res_up).resids))))
+            lower_triglyc = np.sort(np.array(list(set(mda.core.groups.ResidueGroup(selected_res_lo).resids))))
+
+            # Add this selection to the original leaflets
+            upper_leaflet_ori = np.concatenate([upper_leaflet_ori, upper_triglyc])
+            lower_leaflet_ori = np.concatenate([upper_leaflet_ori, lower_triglyc])
 
         if protein:
             protein = u.select_atoms("protein")
@@ -680,6 +706,7 @@ def main() -> None:
         args.topo,
         args.traj,
         args.lipid,
+        args.triglyceride,
         args.start,
         args.end,
         args.paramFile,
